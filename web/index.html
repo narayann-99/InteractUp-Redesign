@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InteractUp | Where India's Youth Meet Opportunity</title>
+    <meta
+      name="description"
+      content="InteractUp is a national-level NGO connecting 6,000+ students, young professionals, 45+ campus chapters, universities, and industry partners through leadership, live projects, speaking, and global summits."
+    />
+    <meta name="theme-color" content="#070C17" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="InteractUp" />
+    <meta property="og:title" content="InteractUp | Reimagined Digital Ecosystem" />
+    <meta
+      property="og:description"
+      content="Explore 13 youth ecosystems, live speaking diagnostics, Pan-India industry audits, university immersions, and global summits."
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('interactup-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved ? saved : (prefersDark ? 'dark' : 'dark');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#070C17' : '#F6F8FC');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
