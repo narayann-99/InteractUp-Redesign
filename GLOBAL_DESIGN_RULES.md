@@ -31,7 +31,7 @@ Before modifying UI code:
 3. Map target audiences and core user journeys.
 4. Preserve real brand strengths and identify structural UX issues.
 5. Define a project-specific design system (`PROJECT_DESIGN_SYSTEM.md`).
-6. Specify reusable component rules (`COMPONENT_GUIDELINES.md`).
+6. Specify reusable component rules.
 7. Implement cleanly and verify visually across viewports.
 
 ## 4. Context-Driven Visual Identity

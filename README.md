@@ -36,8 +36,7 @@ Built in an **Obsidian Navy & Cobalt Pulse** dual-theme aesthetic (`#070C17` dar
 │       ├── index.css           # Design tokens and base styles
 │       └── main.jsx            # Entry point and bundled font imports
 ├── GLOBAL_DESIGN_RULES.md      # General UI/UX principles
-├── PROJECT_DESIGN_SYSTEM.md    # Colour tokens, typography, and layout specs
-└── COMPONENT_GUIDELINES.md     # Component-level standards
+└── PROJECT_DESIGN_SYSTEM.md    # Colour tokens, typography, and layout specs
 ```
 
 ## Getting Started
