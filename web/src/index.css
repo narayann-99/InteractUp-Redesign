@@ -22,7 +22,6 @@
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
   --accent-soft: rgba(29, 78, 216, 0.1);
-  --accent-contrast: #ffffff;
   --shell-bg: rgba(11, 18, 32, 0.035);
   --shell-ring: rgba(11, 18, 32, 0.075);
   --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
@@ -45,7 +44,6 @@ html.dark {
   --accent: #2f6bff;
   --accent-hover: #477dff;
   --accent-soft: rgba(47, 107, 255, 0.15);
-  --accent-contrast: #ffffff;
   --shell-bg: rgba(255, 255, 255, 0.032);
   --shell-ring: rgba(255, 255, 255, 0.085);
   --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -68,20 +66,13 @@ body {
   background-color: var(--bg);
   color: var(--text-primary);
   overflow-x: clip;
-  transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
+.font-display { font-family: var(--font-display); }
+.font-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-.font-mono-num {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Double-Bezel machined enclosure (Doppelrand pattern) */
 .bezel-shell {
   border-radius: 1.75rem;
   background: var(--shell-bg);
@@ -111,7 +102,6 @@ body {
   color: #ffffff;
 }
 
-/* Web glassmorphism approximation for fixed/sticky overlays only */
 .glass-nav {
   background: var(--nav-bg);
   border: 1px solid var(--nav-border);
@@ -122,15 +112,6 @@ body {
     0 18px 42px -20px rgba(0, 0, 0, 0.42);
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .glass-nav {
-    background: var(--bg-elevated);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-/* Subtle fixed film grain overlay (non-scrolling GPU safe) */
 .ambient-grain {
   position: fixed;
   inset: 0;
@@ -141,12 +122,6 @@ body {
   background-size: 3px 3px;
 }
 
-html:not(.dark) .ambient-grain {
-  opacity: 0.022;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.55) 0.55px, transparent 0.55px);
-}
-
-/* Single marquee track (max 1 marquee on page) */
 @keyframes marquee-scroll {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
@@ -162,19 +137,6 @@ html:not(.dark) .ambient-grain {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    justify-content: center;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Custom sleek range input for Immersion Estimator */
 input[type="range"].iu-range {
   -webkit-appearance: none;
   appearance: none;
@@ -195,11 +157,6 @@ input[type="range"].iu-range::-webkit-slider-thumb {
   border: 3px solid var(--bg-elevated);
   box-shadow: 0 4px 12px rgba(47, 107, 255, 0.35);
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-input[type="range"].iu-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
 }
 
 input[type="range"].iu-range::-moz-range-thumb {
@@ -208,26 +165,16 @@ input[type="range"].iu-range::-moz-range-thumb {
   border-radius: 999px;
   background: var(--accent);
   border: 3px solid var(--bg-elevated);
-  box-shadow: 0 4px 12px rgba(47, 107, 255, 0.35);
   cursor: pointer;
 }
 
-/* Focus ring consistency */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  html { scroll-behavior: auto; }
 }
 
-/* Subtle section scrollbar styling */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
-  border: 3px solid var(--bg);
-}
-
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; border: 3px solid var(--bg); }

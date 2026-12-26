@@ -21,8 +21,7 @@
       (function () {
         try {
           var saved = localStorage.getItem('interactup-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = saved ? saved : (prefersDark ? 'dark' : 'dark');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.querySelector('meta[name="theme-color"]');
@@ -36,4 +35,3 @@
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-
